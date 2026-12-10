@@ -239,7 +239,7 @@ static int disc_setup(disc_descr_t discs[DISC_NUM_DRIVES])
     goto no_sd;
   }
 
-  char* disc0_name = "umac0.img";
+  char* disc0_name = "umac/umac0.img";
   result = f_open(&discfp2, disc0_name, FA_OPEN_EXISTING | FA_READ | FA_WRITE);
   if (result != FR_OK) {
     printf("f_open: %s (%d)\n", fs_error_strings[result], result);
@@ -256,7 +256,7 @@ static int disc_setup(disc_descr_t discs[DISC_NUM_DRIVES])
   discs[0].op_write = disc_do_write;
 
   lcd_printf(0, 10 * (line++), 0x6, 0, "loading umac1.img from sdcard");
-  char* disc1_name = "umac1.img";
+  char* disc1_name = "umac/umac1.img";
   result = f_open(&discfp, disc1_name, FA_OPEN_EXISTING | FA_READ | FA_WRITE);
   if (result != FR_OK) {
     printf("f_open: %s (%d)\n", fs_error_strings[result], result);
